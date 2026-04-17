@@ -7,12 +7,12 @@ class buku08 {
     
 // Constructor: dijalankan saat objek buku dibuat
     buku08(String kode, String judul, int tahun) {
-        this.kodeBuku    = kode;
-        this.judul       = judul;
+        this.kodeBuku = kode;
+        this.judul = judul;
         this.tahunTerbit = tahun;
     }
 
-// Method untuk menampilkan data buku ke konsol
+// Method untuk menampilkan data buku 
     void tampilBuku() {
         System.out.println("Kode: " + kodeBuku + " | Judul: " + judul + " | Tahun: " + tahunTerbit);
     }

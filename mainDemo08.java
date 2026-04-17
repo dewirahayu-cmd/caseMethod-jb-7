@@ -1,6 +1,4 @@
 import java.util.Scanner;
-
-// Class utama sebagai titik masuk program
 public class mainDemo08 {
     public static void main(String[] args) {
 
@@ -17,6 +15,7 @@ public class mainDemo08 {
             System.out.println("3. Tampilkan Peminjaman");
             System.out.println("4. Urutkan Berdasarkan Denda");
             System.out.println("5. Cari Berdasarkan NIM");
+            System.out.println("6. Cari Berdasarkan Judul Buku"); // ← BARU
             System.out.println("0. Keluar");
             System.out.print("Pilih: ");
             pilih = Integer.parseInt(sc.nextLine());
@@ -38,6 +37,11 @@ public class mainDemo08 {
                     System.out.print("Masukkan NIM yang dicari: ");
                     String nim = sc.nextLine();
                     sistem.cariByNIM(nim);
+                    break;
+                case 6: // Hasil modifikasi
+                    System.out.print("Masukkan Judul Buku yang dicari: ");
+                    String judul = sc.nextLine();
+                    sistem.cariByJudul(judul);
                     break;
                 case 0:
                     System.out.println("Keluar dari program.");

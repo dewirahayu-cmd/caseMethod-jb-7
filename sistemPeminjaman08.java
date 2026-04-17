@@ -4,8 +4,8 @@ class sistemPeminjaman08 {
     mahasiswa08[] daftarMhs;
     buku08[] daftarBuku;
     peminjaman08[] daftarPinjam;
-
- // Constructor: menginisialisasi semua data mahasiswa, buku, dan peminjaman
+ 
+    // Constructor: menginisialisasi semua data mahasiswa, buku, dan peminjaman
     sistemPeminjaman08() {
         daftarMhs = new mahasiswa08[]{
                 new mahasiswa08("22001", "Andi", "Teknik Informatika"),
@@ -20,7 +20,7 @@ class sistemPeminjaman08 {
                 new buku08("B004", "Fisika", 2024)
         };
 
-// Setiap objek peminjaman otomatis menghitung dendanya saat dibuat
+        // Setiap objek peminjaman otomatis menghitung dendanya saat dibuat
         daftarPinjam = new peminjaman08[]{
                 new peminjaman08(daftarMhs[0], daftarBuku[0], 7),
                 new peminjaman08(daftarMhs[1], daftarBuku[1], 3),
@@ -30,7 +30,7 @@ class sistemPeminjaman08 {
         };
     }
 
-// Menampilkan
+    // Menampilkan
     void tampilSemuaMahasiswa() {
         System.out.println("\nDaftar Mahasiswa:");
         for (mahasiswa08 m : daftarMhs) {
@@ -52,14 +52,14 @@ class sistemPeminjaman08 {
         }
     }
 
-    // Menggunakan Insertion Sort DESC (Denda Terbesar ke Terkecil)
+    // Insertion Sort DESC berdasarkan denda
     void insertionSortByDenda() {
         peminjaman08[] sorted = daftarPinjam.clone();
 
         for (int i = 1; i < sorted.length; i++) {
             peminjaman08 temp = sorted[i];
             int j = i - 1;
-            
+
             while (j >= 0 && sorted[j].denda < temp.denda) {
                 sorted[j + 1] = sorted[j];
                 j--;
@@ -87,7 +87,7 @@ class sistemPeminjaman08 {
             sorted[j + 1] = temp;
         }
 
-        // Binary Search
+         // Binary Search
         int left = 0; // Batas kiri pencarian
         int right = sorted.length - 1; // Batas kanan pencarian
         int foundIndex = -1;  // Menyimpan index hasilnya, -1 berarti belum ditemukan
@@ -99,18 +99,17 @@ class sistemPeminjaman08 {
             if (cmp == 0) {
                 foundIndex = mid;
                 break;
-            } else if (cmp < 0) { 
+            } else if (cmp < 0) {
                 left = mid + 1; // NIM tengah lebih kecil dari x, maka cari di bagian kanan
             } else {
                 right = mid - 1; // NIM tengah lebih besar dari x, maka cari di bagian kiri
-
             }
         }
 
         // Menampilkan hasil (termasuk jika 1 anak pinjam lebih dari 1 buku)
         if (foundIndex != -1) {
             System.out.println("\nHasil pencarian untuk NIM " + nim + ":");
-            
+
             // batas awal
             int start = foundIndex;
             while (start > 0 && sorted[start - 1].mhs.nim.equals(nim)) {
@@ -130,7 +129,26 @@ class sistemPeminjaman08 {
             System.out.println("\nData dengan NIM " + nim + " tidak ditemukan.");
         }
     }
+
+    // Modifikasi menggunakan linear search berdasarkan judul buku
+    void cariByJudul(String judul) {
+        boolean ditemukan = false;
+
+        System.out.println("\nHasil pencarian untuk judul \"" + judul + "\":");
+
+        for (peminjaman08 p : daftarPinjam) {
+            if (p.buku.judul.equalsIgnoreCase(judul)) {
+                p.tampilPeminjaman();
+                ditemukan = true;
+            }
+        }
+
+        if (!ditemukan) {
+            System.out.println("Data dengan judul \"" + judul + "\" tidak ditemukan.");
+        }
+    }
 }
+
                 // Insertion Sort DESC berdasarkan denda
                 // void insertionSortByDenda() {
                 //     peminjaman08[] sorted = daftarPinjam.clone();
